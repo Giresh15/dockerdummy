@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RTR - Relax with cup of coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter, Arial, sans-serif;background:#f5f3f1;color:#222;line-height:1.45}
+    a{color:inherit}
+
+    /* Page container */
+    .container{max-width:1200px;margin:28px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(18,18,18,0.06)}
+
+    /* Header */
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 34px;background:linear-gradient(90deg,#fff 0%, #fbf9f7 100%)}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#6b4f3a,#b88459);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:'Playfair Display',serif;font-size:18px}
+    .brand h1{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:2px}
+    .tag{font-size:13px;color:#7a6b5b}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:600;text-decoration:none;color:#5a4b3f}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:28px 34px;background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=60');background-size:cover;background-position:center}
+    .hero-overlay{background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.08));padding:36px;border-radius:12px;color:#fff}
+    .hero h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:8px}
+    .hero p{font-size:15px;opacity:0.95}
+    .hero .cta{margin-top:16px}
+    .btn-primary{background:#b88459;color:white;padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+
+    /* Main content */
+    .main{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding:26px 34px;background:#fff}
+
+    /* Product cards */
+    .products{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:#fff;border-radius:12px;border:1px solid #efe9e4;overflow:hidden;display:flex;gap:12px;padding:12px;align-items:center}
+    .card img{width:140px;height:110px;object-fit:cover;border-radius:8px;flex-shrink:0}
+    .card .meta{flex:1}
+    .card h3{font-size:18px;margin-bottom:6px}
+    .card p{font-size:14px;color:#6b6b6b;margin-bottom:10px}
+    .card .row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800}
+    .tag-badge{background:#f5eee9;padding:6px 8px;border-radius:8px;font-size:13px;color:#6b4f3a}
+
+    /* Sections */
+    .section{margin-top:20px}
+    .section h3{font-family:'Playfair Display',serif;margin-bottom:10px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .info-box{background:#faf7f5;padding:14px;border-radius:10px;border:1px solid #f0e9e6}
+
+    /* Sidebar - cart/payment */
+    .sidebar{position:sticky;top:28px}
+    .cart{background:#fff;border-radius:12px;padding:16px;border:1px solid #efe9e4}
+    .cart h4{margin-bottom:12px}
+    .cart-items{max-height:340px;overflow:auto;margin-bottom:12px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee}
+    .cart-item img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+    .cart-actions{display:flex;gap:8px;align-items:center}
+    .qty-btn{background:#eee;border:none;padding:6px 8px;border-radius:8px;cursor:pointer}
+
+    /* Footer */
+    footer{display:flex;justify-content:space-between;align-items:center;padding:18px 34px;background:#fbf9f7;border-top:1px solid #efe9e4}
+    footer small{color:#7a6b5b}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .main{grid-template-columns:1fr}
+      .products{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">RTR</div>
+        <div>
+          <h1>RTR</h1>
+          <div class="tag">Relax with cup of coffee</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#models">Models</a>
+        <a href="#about-coffee">About Coffee</a>
+        <a href="#about-company">About Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay">
+        <h2>Handcrafted coffee — roasted with care</h2>
+        <p>Small-batch roasts, thoughtfully sourced beans and simple brewing to bring the best flavour to your cup. Join us for a slow coffee moment.</p>
+        <div class="cta"><button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Coffees</button></div>
+      </div>
+      <aside style="background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.85));padding:22px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=60" alt="Barista" style="width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+        <div style="text-align:center">
+          <strong>Pickup & Delivery</strong>
+          <div style="font-size:14px;color:#6a6a6a;margin-top:6px">Order online — pick up in 20 mins or get it delivered hot.</div>
+        </div>
+      </aside>
+    </section>
+
+    <main class="main">
+      <section>
+        <div id="products" class="section">
+          <h3 style="margin-bottom:12px">Our Favourite Coffees</h3>
+          <div class="products">
+
+            <article class="card" data-id="espresso" data-name="Espresso" data-price="120">
+              <img src="https://images.unsplash.com/photo-1510626176961-4b57f6b9b7ef?auto=format&fit=crop&w=800&q=60" alt="Espresso">
+              <div class="meta">
+                <h3>Espresso</h3>
+                <p>Strong and concentrated — rich crema, bold aroma. Single shot for an instant lift.</p>
+                <div class="row">
+                  <div class="tag-badge">30ml • single shot</div>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <div class="price">₹120</div>
+                    <button class="btn-primary" onclick="addToCart('espresso')">Add to cart</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-id="latte" data-name="Caffè Latte" data-price="180">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=60" alt="Latte">
+              <div class="meta">
+                <h3>Caffè Latte</h3>
+                <p>Smooth espresso with steamed milk — silky texture and gentle sweetness. Try with vanilla.</p>
+                <div class="row">
+                  <div class="tag-badge">200ml • creamy</div>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <div class="price">₹180</div>
+                    <button class="btn-primary" onclick="addToCart('latte')">Add to cart</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-id="cappuccino" data-name="Cappuccino" data-price="170">
+              <img src="https://images.unsplash.com/photo-1518976024611-3f47f6e0e4b2?auto=format&fit=crop&w=800&q=60" alt="Cappuccino">
+              <div class="meta">
+                <h3>Cappuccino</h3>
+                <p>Equal parts espresso, steamed milk and foam — classic, frothy and balanced. Cocoa topping available.</p>
+                <div class="row">
+                  <div class="tag-badge">180ml • frothy</div>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <div class="price">₹170</div>
+                    <button class="btn-primary" onclick="addToCart('cappuccino')">Add to cart</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-id="coldbrew" data-name="Cold Brew" data-price="200">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=60" alt="Cold Brew">
+              <div class="meta">
+                <h3>Cold Brew</h3>
+                <p>Slow-steeped for a smooth, low-acidity flavour — great for warm days and long sips.</p>
+                <div class="row">
+                  <div class="tag-badge">350ml • chilled</div>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <div class="price">₹200</div>
+                    <button class="btn-primary" onclick="addToCart('coldbrew')">Add to cart</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div id="about-coffee" class="section">
+          <h3>About Coffee</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4 style="margin-bottom:6px">Origins & Roast</h4>
+              <p>We partner with small farms to source responsibly. Our roasts range from light single-origin to rich dark blends to highlight the bean's natural notes.</p>
+            </div>
+            <div class="info-box">
+              <h4 style="margin-bottom:6px">Brewing Philosophy</h4>
+              <p>Precision in grind, temperature and timing ensures consistent cups. We keep it simple — respect the bean and let the flavour speak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="about-company" class="section">
+          <h3>About Company</h3>
+          <div class="info-box">
+            <p>RTR is a boutique coffee brand creating approachable espresso drinks and roasted beans for those who appreciate slow mornings. We roast small batches and keep sustainability at the centre of sourcing.</p>
+          </div>
+        </div>
+
+        <div id="models" class="section">
+          <h3>Models</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Retail Cups</h4>
+              <p>Single-serve cups designed for cafés and pop-ups — convenience without compromise.</p>
+            </div>
+            <div class="info-box">
+              <h4>Wholesale Bags</h4>
+              <p>Available in 250g, 500g and 1kg — sealed for freshness and designed for retailers and offices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact" class="section">
+          <h3>Contact Details</h3>
+          <div class="info-box">
+            <p><strong>Address:</strong> 12 Brew Lane, Coffee City, India</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> hello@rtrcoffee.example</p>
+            <p style="margin-top:8px">Follow us: Instagram / Facebook / LinkedIn</p>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="sidebar">
+        <div class="cart">
+          <h4>Your Cart</h4>
+          <div class="cart-items" id="cartItems">
+            <div style="color:#7a7a7a">No items yet — add a coffee to get started.</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div><strong>Total:</strong></div>
+            <div id="total">₹0</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-primary" onclick="togglePayment()">Proceed to payment</button>
+            <button class="qty-btn" onclick="clearCart()">Clear</button>
+          </div>
+        </div>
+
+        <div id="paymentCard" class="cart" style="margin-top:12px;display:none">
+          <h4>Payment</h4>
+          <div style="font-size:13px;margin-bottom:8px;color:#6b6b6b">Demo payment — no data saved</div>
+          <input id="nameOnCard" placeholder="Name on card" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #eee">
+          <input id="cardNumber" placeholder="Card number" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #eee">
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <input id="expiry" placeholder="MM/YY" style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+            <input id="cvv" placeholder="CVV" style="width:100px;padding:10px;border-radius:8px;border:1px solid #eee">
+          </div>
+          <button class="btn-primary" style="width:100%" onclick="payNow()">Pay ₹<span id="payAmount">0</span></button>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <small>© <strong>RTR</strong> — Relax with cup of coffee</small>
+      <small>Made with ☕ • Built for small businesses</small>
+    </footer>
+  </div>
+
+  <script>
+    // Build catalog from DOM
+    const catalog = {};
+    document.querySelectorAll('.card[data-id]').forEach(node=>{
+      const id = node.getAttribute('data-id');
+      catalog[id] = {
+        id,
+        name: node.getAttribute('data-name'),
+        price: Number(node.getAttribute('data-price')),
+        img: node.querySelector('img').src
+      }
+    });
+
+    let cart = {};
+
+    function addToCart(id){
+      if(!catalog[id]) return;
+      if(!cart[id]) cart[id] = {...catalog[id], qty:0};
+      cart[id].qty += 1;
+      renderCart();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function removeFromCart(id){
+      if(!cart[id]) return;
+      cart[id].qty -=1;
+      if(cart[id].qty<=0) delete cart[id];
+      renderCart();
+    }
+
+    function clearCart(){ cart = {}; renderCart(); }
+
+    function renderCart(){
+      const container = document.getElementById('cartItems');
+      container.innerHTML = '';
+      const keys = Object.keys(cart);
+      if(keys.length===0){ container.innerHTML = '<div style="color:#7a7a7a">No items yet — add a coffee to get started.</div>'; document.getElementById('total').innerText='₹0'; document.getElementById('payAmount').innerText='0'; return }
+      let total = 0;
+      keys.forEach(k=>{
+        const it = cart[k];
+        total += it.price * it.qty;
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `
+          <img src="${it.img}" alt="${it.name}">
+          <div style="flex:1">
+            <div style="font-weight:700">${it.name}</div>
+            <div style="font-size:13px;color:#6b6b6b">₹${it.price} × <span class='qty'>${it.qty}</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <div style="display:flex;gap:6px">
+              <button class='qty-btn' onclick="addToCart('${k}')">+</button>
+              <button class='qty-btn' onclick="removeFromCart('${k}')">-</button>
+            </div>
+            <div style="font-weight:700">₹${it.price * it.qty}</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      document.getElementById('total').innerText = '₹' + total;
+      document.getElementById('payAmount').innerText = total;
+    }
+
+    function togglePayment(){
+      const p = document.getElementById('paymentCard');
+      p.style.display = (p.style.display === 'none' || p.style.display === '') ? 'block' : 'none';
+      document.getElementById('payAmount').innerText = document.getElementById('total').innerText.replace('₹','') || '0';
+    }
+
+    function payNow(){
+      const totalText = document.getElementById('total').innerText.replace('₹','');
+      if(!totalText || Number(totalText)===0){ alert('Cart is empty. Add something first.'); return }
+      alert('Payment of ₹'+totalText+' successful! Thank you for your order.');
+      cart = {};
+      renderCart();
+      document.getElementById('paymentCard').style.display='none';
+    }
+
+    // initial render
+    renderCart();
+  </script>
+</body>
+</html>
